@@ -42,12 +42,12 @@ export default function RootLayout({
         <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
         <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
 
-        {/* Seely AI yardım kutucuğu — mevcut widget.js entegrasyonu, sayfa
-           yüklenmesini bloklamaması için lazyOnload ile (bkz. SURECT-KAYDI.md).
-           data-theme="dark": widget.js'teki site-bazlı tema desteği — sadece
-           bu site koyu/neon (mor/siyan) görünür, diğer SeelyDeal müşterileri
-           etkilenmez. */}
-        <Script src="https://seely-deal.vercel.app/widget.js" data-theme="dark" strategy="lazyOnload" />
+        {/* Seely AI yardım kutucuğu — artık bu sitenin kendi /api/site-assistant
+           route'una konuşuyor (kendi ANTHROPIC_API_KEY'i), SeelyDeal'a bağımlı
+           değil. widget.js yerel: sayfa yüklenmesini bloklamaması için
+           lazyOnload ile (bkz. SURECT-KAYDI.md). data-theme="dark": widget.js'teki
+           site-bazlı tema desteği — bu site koyu/neon (mor/siyan) görünür. */}
+        <Script src="/widget.js" data-theme="dark" strategy="lazyOnload" />
       </body>
     </html>
   );
