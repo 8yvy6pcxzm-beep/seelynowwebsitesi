@@ -2,7 +2,7 @@
 
 import { type PointerEvent, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Megaphone, Headset, Settings2, Landmark, Sparkles, ArrowRight, ExternalLink } from "lucide-react";
+import { Megaphone, Headset, Settings2, Landmark, Sparkles, TrendingUp, ArrowRight, ExternalLink } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { cn } from "@/lib/utils";
 
@@ -148,44 +148,79 @@ function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-/** SeelyDeal'i (ajansın kendi yazılım ürünü — AI destekli satış teklif aracı)
- * tanıtan "Built by Us" vitrin kartı — ajansın teknik yetkinliğinin somut
- * kanıtı olarak bento grid'e bir öne çıkan kart olarak eklenir. */
-function BuiltByUsCard() {
+type Product = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  color: string;
+  icon: typeof Megaphone;
+  cta: { label: string; href: string; external: boolean };
+};
+
+/** Ajansın kendi ürünleri — teknik yetkinliğin somut kanıtı olarak
+ * hizmet kartlarının altında yan yana gösterilir. */
+const products: Product[] = [
+  {
+    id: "seelydeal",
+    name: "SeelyDeal",
+    tagline: "AI destekli teklif aracı",
+    description:
+      "Satış ve fiyat teklifi hazırlama sürecini hızlandıran AI destekli aracımız. Biz tasarladık, biz kurduk ve biz kullanıyoruz.",
+    color: "#06B6D4",
+    icon: Sparkles,
+    cta: { label: "İncele", href: "https://seelydeal.seelynow.com", external: true },
+  },
+  {
+    id: "seelyrun",
+    name: "SeelyRun",
+    tagline: "Rakip istihbaratı & reklam desteği",
+    description:
+      "E-ticaret markaları için rakiplerin uzun süredir yayında tuttuğu reklamları, fiyat ve stok hareketlerini 7/24 izler. İsterseniz bu veriyle reklam kurgunuzu da birlikte yürütürüz. Mevcut ekibinizin veya ajansınızın yerine değil, yanında çalışır.",
+    color: "#FF6A2B",
+    icon: TrendingUp,
+    cta: { label: "Demo İste", href: "/?service=SeelyRun#contact", external: false },
+  },
+];
+
+function ProductCard({ product }: { product: Product }) {
+  const Icon = product.icon;
   return (
     <div
-      className="group relative overflow-hidden rounded-xl2 border border-ink/10 p-7 sm:col-span-3"
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl2 border border-ink/10 p-7"
       style={{
         background:
-          "radial-gradient(60% 100% at 0% 0%, color-mix(in oklch, #8b5cf6 16%, transparent) 0%, transparent 60%), " +
-          "radial-gradient(60% 100% at 100% 100%, color-mix(in oklch, #06b6d4 14%, transparent) 0%, transparent 60%), " +
+          `radial-gradient(70% 100% at 0% 0%, color-mix(in oklch, ${product.color} 16%, transparent) 0%, transparent 60%), ` +
           "color-mix(in oklch, rgb(var(--glass-tint)) 5%, transparent)",
       }}
     >
-      <div className="relative z-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/5 text-[#06B6D4]">
-            <Sparkles className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-[#06B6D4]">Kendi Ürünümüz</span>
-            <h3 className="mt-1 text-lg font-bold text-ink">SeelyDeal</h3>
-            <p className="mt-1 max-w-xl text-sm text-ink-soft">
-              Kurduğumuz otomasyonların arkasındaki mühendisliğin kanıtı: AI destekli satış teklifi ve fiyat
-              teklifi aracımız SeelyDeal'i biz tasarladık, biz kurduk ve biz kullanıyoruz.
-            </p>
-          </div>
-        </div>
-        <a
-          href="https://seelydeal.seelynow.com"
-          target="_blank"
-          rel="noreferrer"
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-ink/5 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink/10"
+      <div className="relative z-10 flex items-start gap-4">
+        <div
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/5"
+          style={{ color: product.color }}
         >
-          İncele
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+          <Icon className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <div>
+          <h3 className="text-lg font-bold text-ink">{product.name}</h3>
+          <span className="text-xs font-semibold" style={{ color: product.color }}>
+            {product.tagline}
+          </span>
+        </div>
       </div>
+      <p className="relative z-10 mt-4 flex-1 text-sm text-ink-soft">{product.description}</p>
+      <a
+        href={product.cta.href}
+        {...(product.cta.external ? { target: "_blank", rel: "noreferrer" } : {})}
+        className="relative z-10 mt-5 flex w-fit items-center gap-1.5 rounded-full border border-ink/10 bg-ink/5 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink/10"
+      >
+        {product.cta.label}
+        {product.cta.external ? (
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </a>
     </div>
   );
 }
@@ -209,9 +244,20 @@ export function Services() {
             <ServiceCard service={service} />
           </ScrollReveal>
         ))}
-        <ScrollReveal delay={services.length * 0.08} className="sm:col-span-3">
-          <BuiltByUsCard />
-        </ScrollReveal>
+      </div>
+
+      <ScrollReveal>
+        <div className="mb-6 mt-16 max-w-xl">
+          <span className="text-xs font-semibold uppercase tracking-wide text-accent-500">Ürünlerimiz</span>
+          <h3 className="mt-2 text-2xl font-extrabold text-ink">Kendi geliştirdiğimiz çözümler</h3>
+        </div>
+      </ScrollReveal>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {products.map((product, i) => (
+          <ScrollReveal key={product.id} delay={i * 0.08}>
+            <ProductCard product={product} />
+          </ScrollReveal>
+        ))}
       </div>
     </section>
   );
