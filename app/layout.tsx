@@ -3,8 +3,6 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { siteMetadata } from "@/lib/seo";
 import { themeInitScript } from "@/lib/theme";
-import { Header } from "@/components/sections/header";
-import { Footer } from "@/components/sections/footer";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -33,9 +31,9 @@ export default function RootLayout({
            localStorage tercihini <html data-theme>'e uygular. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
-        <Header />
+        {/* Header/Footer her site için kendi layout'unda: app/(site)/layout.tsx
+           (seelynow.com) ve app/seelyrun/layout.tsx (seelyrun.seelynow.com). */}
         {children}
-        <Footer />
 
         {/* Calendly popup widget — Hero'daki "Keşif Görüşmesi" CTA'sı sayfadan
            ayrılmadan (yeni sekme yerine overlay popup) buluşma ayarlar. */}

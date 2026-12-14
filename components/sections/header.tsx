@@ -7,14 +7,26 @@ import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { openCalendlyPopup } from "@/lib/calendly";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
+type NavLink = { label: string; href: string };
+
+const NAV_LINKS: NavLink[] = [
   { label: "Neler Yapıyoruz", href: "/#services" },
   { label: "Nasıl Çalışırız", href: "/#process" },
   { label: "İletişim", href: "/#contact" },
 ];
 
-/** Sabit, cam efektli üst navigasyon — scroll'da hafifçe koyulaşır/belirginleşir. */
-export function Header() {
+type HeaderProps = {
+  /** Logonun yanındaki ad; ör. SeelyRun sayfasında "SeelyRun". */
+  brand?: string;
+  /** Adın altındaki küçük imza; ör. "by seelynow". */
+  brandNote?: string;
+  navLinks?: NavLink[];
+  homeHref?: string;
+};
+
+/** Sabit, cam efektli üst navigasyon — scroll'da hafifçe koyulaşır/belirginleşir.
+ * Varsayılanlar seelynow.com içindir; ürün siteleri kendi ad/linklerini verir. */
+export function Header({ brand = "seelynow", brandNote, navLinks = NAV_LINKS, homeHref = "#" }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -36,15 +48,16 @@ export function Header() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6">
         <a
-          href="#"
+          href={homeHref}
           className="flex shrink-0 items-center gap-2 rounded-full bg-surface/60 py-1.5 pl-1.5 pr-3 backdrop-blur-md"
         >
           <img src="/logo/mark.svg" alt="" aria-hidden="true" className="h-6 w-6" />
-          <span className="text-base font-extrabold tracking-tight text-ink">seelynow</span>
+          <span className="text-base font-extrabold tracking-tight text-ink">{brand}</span>
+          {brandNote && <span className="hidden text-xs font-medium text-ink/50 sm:inline">{brandNote}</span>}
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}

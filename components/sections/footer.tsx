@@ -1,21 +1,40 @@
 import { Mail } from "lucide-react";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/constants";
 
-const COMPANY_LINKS = [
+type FooterLink = { label: string; href: string };
+
+const COMPANY_LINKS: FooterLink[] = [
   { label: "Hizmetler", href: "/#services" },
   { label: "Nasıl Çalışırız", href: "/#process" },
   { label: "İletişim", href: "/#contact" },
 ];
 
-const LEGAL_LINKS = [
-  { label: "Gizlilik Politikası", href: "/privacy" },
-  { label: "Kullanım Şartları", href: "/terms" },
-  { label: "KVKK", href: "/gdpr" },
+// Yasal sayfalar yalnızca seelynow.com'da var; ürün alt alan adlarından da
+// doğru yere gitsinler diye tam adres kullanılıyor.
+const LEGAL_LINKS: FooterLink[] = [
+  { label: "Gizlilik Politikası", href: `${SITE_URL}/privacy` },
+  { label: "Kullanım Şartları", href: `${SITE_URL}/terms` },
+  { label: "KVKK", href: `${SITE_URL}/gdpr` },
 ];
+
+const DEFAULT_DESCRIPTION =
+  "İşletmelerin daha akıllı çalışmasına yardımcı olan dijital otomasyon ve yapay zekâ entegrasyonu ajansı.";
+
+type FooterProps = {
+  brand?: string;
+  description?: string;
+  linksTitle?: string;
+  links?: FooterLink[];
+};
 
 /** Alt bilgi — seelynow.com'daki footer içeriği (marka, şirket/yasal linkler,
  * telif) koyu temaya taşındı. */
-export function Footer() {
+export function Footer({
+  brand = "seelynow",
+  description = DEFAULT_DESCRIPTION,
+  linksTitle = "Şirket",
+  links = COMPANY_LINKS,
+}: FooterProps) {
   return (
     <footer className="relative overflow-hidden border-t border-ink/10 bg-surface-sunken pb-6 pt-16" role="contentinfo">
       <div
@@ -33,12 +52,9 @@ export function Footer() {
           <div className="md:col-span-2">
             <a href="/" className="mb-5 flex w-fit items-center gap-2.5">
               <img src="/logo/mark.svg" alt="" aria-hidden="true" className="h-7 w-7" />
-              <span className="text-lg font-extrabold tracking-tight text-ink">seelynow</span>
+              <span className="text-lg font-extrabold tracking-tight text-ink">{brand}</span>
             </a>
-            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              İşletmelerin daha akıllı çalışmasına yardımcı olan dijital otomasyon ve yapay zekâ entegrasyonu
-              ajansı.
-            </p>
+            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">{description}</p>
             <div className="mt-6 flex gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
@@ -50,10 +66,10 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Şirket linkleri">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">Şirket</p>
+          <nav aria-label={`${linksTitle} linkleri`}>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">{linksTitle}</p>
             <ul className="space-y-3">
-              {COMPANY_LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="text-sm text-ink/75 transition-colors hover:text-[#06B6D4]">
                     {link.label}

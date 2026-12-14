@@ -11,7 +11,12 @@ import { CONTACT_EMAIL } from "@/lib/constants";
  * Bento kartlarındaki "Bu Hizmet İçin Brief Ver" ve ürün kartlarındaki
  * "Demo İste" linkleri `?service=` query param'ı ile buraya gelir — mesaj
  * alanı ilgili hizmetle önceden doldurulur. */
-export function Contact() {
+type ContactProps = {
+  /** URL'de ?service= yoksa mesaj alanına yazılacak başlangıç metni. */
+  defaultMessage?: string;
+};
+
+export function Contact({ defaultMessage }: ContactProps = {}) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const searchParams = useSearchParams();
@@ -85,7 +90,9 @@ export function Contact() {
                 maxLength={5000}
                 rows={4}
                 placeholder="Nasıl yardımcı olabiliriz?"
-                defaultValue={service ? `Merhaba, "${service}" hizmeti hakkında brief vermek istiyorum:\n\n` : undefined}
+                defaultValue={
+                  service ? `Merhaba, "${service}" hizmeti hakkında brief vermek istiyorum:\n\n` : defaultMessage
+                }
                 className="w-full resize-none rounded-xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink placeholder:text-ink-soft focus:border-accent-500 focus:outline-none"
               />
               {/* Honeypot — ekranda görünmez, sadece botlar doldurur */}
