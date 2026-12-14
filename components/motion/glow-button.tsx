@@ -9,7 +9,7 @@ type GlowButtonProps = {
   external?: boolean;
   className?: string;
   onClick?: () => void;
-} & ({ href: string; type?: undefined } | { href?: undefined; type: "submit" | "button" });
+} & ({ href: string; type?: undefined; disabled?: undefined } | { href?: undefined; type: "submit" | "button"; disabled?: boolean });
 
 const styles = (variant: "primary" | "glass") =>
   cn(
@@ -46,11 +46,12 @@ export function GlowButton({ children, variant = "primary", external = false, cl
   return (
     <motion.button
       type={rest.type ?? "button"}
+      disabled={rest.disabled}
       onClick={onClick}
       whileHover={{ scale: 1.045, y: -1 }}
       whileTap={{ scale: 0.95, y: 0 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className={cn(styles(variant), className)}
+      className={cn(styles(variant), "disabled:cursor-wait disabled:opacity-70", className)}
     >
       {children}
     </motion.button>
