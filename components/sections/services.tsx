@@ -179,7 +179,7 @@ const products: Product[] = [
       "E-ticaret markaları için rakiplerin uzun süredir yayında tuttuğu reklamları, fiyat ve stok hareketlerini 7/24 izler. İsterseniz bu veriyle reklam kurgunuzu da birlikte yürütürüz. Mevcut ekibinizin veya ajansınızın yerine değil, yanında çalışır.",
     color: "#FF6A2B",
     icon: TrendingUp,
-    cta: { label: "Demo İste", href: "/?service=SeelyRun#contact", external: false },
+    cta: { label: "İncele", href: "https://seelyrun.seelynow.com", external: true },
   },
 ];
 
