@@ -56,3 +56,7 @@ Dosya `chflags uchg` ile kilitliydi ("kilit sistemi" — KLASOR-REHBERI.txt). D�
 
 ## Kararlar
 - Site tasarımı kullanıcı tarafından "çirkin" olarak nitelendi, yeniden tasarlanacak — bu tur sadece bağlantıları/içeriği çalışır hale getirmek için, tasarıma dokunulmuyor.
+
+## Yayın yöntemi (2026-12-14)
+- Vercel projesi `seelynowwebsitesi` artık GitHub reposuna (8yvy6pcxzm-beep/seelynowwebsitesi) bağlı: `main`'e her push otomatik production deploy olur. `vercel --prod` ile elle yayına gerek yok.
+- İletişim formu `/api/contact` → Resend → info@seelynow.com. Gerekli env: `RESEND_API_KEY` (Vercel Production'da tanımlı).
